@@ -1,23 +1,14 @@
-#!/usr/bin/env python3
-"""Update only the marked automated project section in README.md."""
-import datetime as dt
-import json
-import os
-import re
-import sys
-import urllib.error
-import urllib.parse
-import urllib.request
+import datetime as dt, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 OWNER = "beluuwuleo1"
-PROFILE_REPO = OWNER + "/" + OWNER
+PROFILE = OWNER + "/" + OWNER
 START = "<!-- AUTO-PROJECT-START -->"
 END = "<!-- AUTO-PROJECT-END -->"
 API = "https://api.github.com"
 
-def request(url, raw=False):
-    headers = {"User-Agent": "profile-readme-updater", "Accept": "application/vnd.github.raw+json" if raw else "application/vnd.github+json"}
+def get(url, raw=False):
+    headers = {"User-Agent": "profile-readme-hourly-updater", "Accept": "application/vnd.github.raw+json" if raw else "application/vnd.github+json"}
     token = os.getenv("GITHUB_TOKEN")
     if token:
         headers["Authorization"] = "Bearer " + token
@@ -26,77 +17,80 @@ def request(url, raw=False):
         data = response.read()
     return data.decode("utf-8", errors="replace") if raw else json.loads(data.decode("utf-8"))
 
-def clean_markdown(value):
+def clean(value):
     value = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", value)
-    value = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", value)
+    value = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", value)
     value = value.replace(chr(96), "")
     value = re.sub(r"<[^>]+>", "", value)
     return re.sub(r"\s+", " ", value).strip()
 
-def readme_intro(readme, fallback):
+def intro(readme, fallback):
     for line in readme.splitlines():
         line = line.strip()
         if not line or line.startswith(("#", ">", "![", "[![", "<!--", "---", "|")):
             continue
-        text = clean_markdown(line.lstrip("-* "))
-        if len(text) >= 35:
-            return text[:280].rstrip()
-    return fallback or "An active open-source project by beluuwuleo1."
+        value = clean(line.lstrip("-* "))
+        if len(value) >= 25:
+            return value[:260]
+    return fallback or "An open-source project by beluuwuleo1."
 
-def feature_bullets(readme):
-    found = []
-    active = False
-    for line in readme.splitlines():
-        stripped = line.strip()
-        if re.match(r"^#{1,4}\s+.*feature", stripped, re.IGNORECASE):
-            active = True
-            continue
-        if active and stripped.startswith("#"):
+def updated_repositories():
+    now = dt.datetime.now(dt.timezone.utc)
+    cutoff = now - dt.timedelta(hours=1)
+    repos, page = [], 1
+    while True:
+        batch = get(API + "/users/" + OWNER + "/repos?type=owner&sort=pushed&direction=desc&per_page=100&page=" + str(page))
+        repos.extend(batch)
+        if len(batch) < 100:
             break
-        if active and re.match(r"^[-*+]\s+", stripped):
-            item = clean_markdown(re.sub(r"^[-*+]\s+", "", stripped))
-            if len(item) >= 12:
-                found.append(item[:150])
-            if len(found) == 3:
-                break
-    return found
-
-def latest_project():
-    repos = request(API + "/users/" + OWNER + "/repos?type=owner&sort=pushed&direction=desc&per_page=100")
-    candidates = [r for r in repos if r.get("full_name", "").lower() != PROFILE_REPO.lower() and not r.get("archived") and not r.get("fork") and r.get("pushed_at")]
-    if not candidates:
-        raise RuntimeError("No recently pushed public project repositories were found.")
-    candidates.sort(key=lambda r: r.get("pushed_at") or "", reverse=True)
-    for repo in candidates:
-        branch = urllib.parse.quote(repo.get("default_branch") or "main", safe="/")
-        for filename in ("README.md", "readme.md", "Readme.md"):
-            url = "https://raw.githubusercontent.com/" + repo["full_name"] + "/" + branch + "/" + filename
-            try:
-                readme = request(url, raw=True)
-                if readme.strip():
-                    return repo, readme
-            except (urllib.error.HTTPError, urllib.error.URLError):
-                continue
-    return candidates[0], ""
-
-def render_section(repo, readme):
-    full_name = repo["full_name"]
-    title = repo.get("name") or full_name.split("/", 1)[-1]
-    url = repo.get("html_url") or "https://github.com/" + full_name
-    summary = readme_intro(readme, repo.get("description") or "")
-    bullets = feature_bullets(readme)
-    lines = [START, "---", "## 🚧 Currently Building", "", "**[" + title + "](" + url + ")**", "", summary]
-    if bullets:
-        lines.extend(["", "**Highlights**", ""])
-        lines.extend("- " + item for item in bullets)
-    pushed = repo.get("pushed_at")
-    if pushed:
+        page += 1
+    matches = []
+    for repo in repos:
+        if repo.get("full_name", "").lower() == PROFILE.lower() or repo.get("archived") or repo.get("fork"):
+            continue
+        pushed = repo.get("pushed_at")
+        if not pushed:
+            continue
         try:
-            date = dt.datetime.fromisoformat(pushed.replace("Z", "+00:00")).strftime("%Y-%m-%d")
-            lines.extend(["", "<sub>Last project activity: " + date + " · Automatically refreshed daily</sub>"])
+            timestamp = dt.datetime.fromisoformat(pushed.replace("Z", "+00:00"))
         except ValueError:
+            continue
+        if cutoff <= timestamp <= now:
+            matches.append(repo)
+    matches.sort(key=lambda r: r.get("pushed_at", ""), reverse=True)
+    return matches, now
+
+def project_readme(repo):
+    branch = urllib.parse.quote(repo.get("default_branch") or "main", safe="/")
+    for name in ("README.md", "readme.md", "Readme.md"):
+        url = "https://raw.githubusercontent.com/" + repo["full_name"] + "/" + branch + "/" + name
+        try:
+            content = get(url, raw=True)
+            if content.strip():
+                return content
+        except (urllib.error.HTTPError, urllib.error.URLError):
             pass
-    lines.append(END)
+    return ""
+
+def render(repos, now):
+    lines = [START, "---", "## 🚀 Projects Updated This Hour", ""]
+    if not repos:
+        lines.extend(["No project repositories were pushed in the last 60 minutes.", ""])
+    for repo in repos:
+        name = repo.get("name") or repo["full_name"].split("/", 1)[-1]
+        url = repo.get("html_url") or "https://github.com/" + repo["full_name"]
+        readme = project_readme(repo)
+        summary = intro(readme, repo.get("description") or "")
+        lines.extend(["### 🛠️ [" + name + "](" + url + ")", "", summary])
+        language = repo.get("language")
+        if language:
+            lines.extend(["", chr(96) + clean(language) + chr(96)])
+        pushed = repo.get("pushed_at")
+        if pushed:
+            stamp = dt.datetime.fromisoformat(pushed.replace("Z", "+00:00")).strftime("%H:%M UTC")
+            lines.extend(["", "<sub>Last push: " + stamp + "</sub>"])
+        lines.append("")
+    lines.extend(["<sub>Automatically refreshed hourly · Rolling 60-minute window · " + now.strftime("%Y-%m-%d %H:%M UTC") + "</sub>", END])
     return "\n".join(lines)
 
 def main():
@@ -106,24 +100,22 @@ def main():
     original = path.read_text(encoding="utf-8")
     if (START in original) != (END in original):
         raise RuntimeError("Only one managed-section marker exists; refusing to edit.")
-    repo, readme = latest_project()
-    section = render_section(repo, readme)
+    repos, now = updated_repositories()
+    section = render(repos, now)
     if START in original:
         pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.DOTALL)
         updated, count = pattern.subn(lambda _: section, original, count=1)
         if count != 1:
-            raise RuntimeError("Could not safely locate the managed section.")
+            raise RuntimeError("Could not safely locate managed section.")
     else:
         updated = original.rstrip() + "\n\n" + section + "\n"
     if updated != original:
         path.write_text(updated, encoding="utf-8")
-        print("Updated managed section with " + repo["full_name"])
-    else:
-        print("No changes needed; " + repo["full_name"] + " is already featured.")
+    print("Listed " + str(len(repos)) + " repository update(s) from the last 60 minutes.")
 
 if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
-        print("Profile README update failed: " + str(exc), file=sys.stderr)
+        print("Hourly profile update failed: " + str(exc), file=sys.stderr)
         raise
