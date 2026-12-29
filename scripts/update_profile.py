@@ -1,11 +1,13 @@
 import datetime as dt, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 OWNER = "beluuwuleo1"
 PROFILE = OWNER + "/" + OWNER
 START = "<!-- AUTO-PROJECT-START -->"
 END = "<!-- AUTO-PROJECT-END -->"
 API = "https://api.github.com"
+LOCAL_TZ = ZoneInfo("Asia/Bangkok")
 
 def get(url, raw=False):
     headers = {"User-Agent": "profile-readme-hourly-updater", "Accept": "application/vnd.github.raw+json" if raw else "application/vnd.github+json"}
@@ -34,9 +36,7 @@ def intro(readme, fallback):
             return value[:260]
     return fallback or "An open-source project by beluuwuleo1."
 
-def updated_repositories():
-    now = dt.datetime.now(dt.timezone.utc)
-    cutoff = now - dt.timedelta(hours=1)
+def fetch_repositories():
     repos, page = [], 1
     while True:
         batch = get(API + "/users/" + OWNER + "/repos?type=owner&sort=pushed&direction=desc&per_page=100&page=" + str(page))
@@ -44,21 +44,7 @@ def updated_repositories():
         if len(batch) < 100:
             break
         page += 1
-    matches = []
-    for repo in repos:
-        if repo.get("full_name", "").lower() == PROFILE.lower() or repo.get("archived") or repo.get("fork"):
-            continue
-        pushed = repo.get("pushed_at")
-        if not pushed:
-            continue
-        try:
-            timestamp = dt.datetime.fromisoformat(pushed.replace("Z", "+00:00"))
-        except ValueError:
-            continue
-        if cutoff <= timestamp <= now:
-            matches.append(repo)
-    matches.sort(key=lambda r: r.get("pushed_at", ""), reverse=True)
-    return matches, now
+    return repos
 
 def project_readme(repo):
     branch = urllib.parse.quote(repo.get("default_branch") or "main", safe="/")
@@ -72,25 +58,69 @@ def project_readme(repo):
             pass
     return ""
 
-def render(repos, now):
-    lines = [START, "---", "## 🚀 Projects Updated This Hour", ""]
-    if not repos:
-        lines.extend(["No project repositories were pushed in the last 60 minutes.", ""])
+def activity_groups(repos, now):
+    today_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    yesterday_start = today_start - dt.timedelta(days=1)
+    month_start = today_start.replace(day=1)
+    one_hour_ago = now - dt.timedelta(hours=1)
+    two_hours_ago = now - dt.timedelta(hours=2)
+    groups = [
+        ("🕐 Last hour", []),
+        ("🕑 1–2 hours ago", []),
+        ("📅 Earlier today", []),
+        ("🌙 Yesterday", []),
+        ("🗓️ Earlier this month", []),
+    ]
     for repo in repos:
-        name = repo.get("name") or repo["full_name"].split("/", 1)[-1]
-        url = repo.get("html_url") or "https://github.com/" + repo["full_name"]
-        readme = project_readme(repo)
-        summary = intro(readme, repo.get("description") or "")
-        lines.extend(["### 🛠️ [" + name + "](" + url + ")", "", summary])
-        language = repo.get("language")
-        if language:
-            lines.extend(["", chr(96) + clean(language) + chr(96)])
+        if repo.get("full_name", "").lower() == PROFILE.lower() or repo.get("archived") or repo.get("fork"):
+            continue
         pushed = repo.get("pushed_at")
-        if pushed:
-            stamp = dt.datetime.fromisoformat(pushed.replace("Z", "+00:00")).strftime("%H:%M UTC")
-            lines.extend(["", "<sub>Last push: " + stamp + "</sub>"])
-        lines.append("")
-    lines.extend(["<sub>Automatically refreshed hourly · Rolling 60-minute window · " + now.strftime("%Y-%m-%d %H:%M UTC") + "</sub>", END])
+        if not pushed:
+            continue
+        try:
+            timestamp = dt.datetime.fromisoformat(pushed.replace("Z", "+00:00")).astimezone(LOCAL_TZ)
+        except ValueError:
+            continue
+        if timestamp > now or timestamp < month_start:
+            continue
+        if one_hour_ago <= timestamp <= now:
+            groups[0][1].append((repo, timestamp))
+        elif two_hours_ago <= timestamp < one_hour_ago:
+            groups[1][1].append((repo, timestamp))
+        elif today_start <= timestamp < two_hours_ago:
+            groups[2][1].append((repo, timestamp))
+        elif yesterday_start <= timestamp < today_start:
+            groups[3][1].append((repo, timestamp))
+        elif month_start <= timestamp < yesterday_start:
+            groups[4][1].append((repo, timestamp))
+    for _, items in groups:
+        items.sort(key=lambda item: item[1], reverse=True)
+    return groups
+
+def render(groups, now):
+    lines = [
+        START,
+        "---",
+        "## 🚀 What I've Been Building",
+        "",
+        "<sub>Projects are grouped by their latest push. Refreshed automatically every hour (Thailand time).</sub>",
+        "",
+    ]
+    for heading, items in groups:
+        lines.extend(["### " + heading, ""])
+        if not items:
+            lines.extend(["<sub>No project updates in this period.</sub>", ""])
+            continue
+        for repo, timestamp in items:
+            name = repo.get("name") or repo["full_name"].split("/", 1)[-1]
+            url = repo.get("html_url") or "https://github.com/" + repo["full_name"]
+            summary = intro(project_readme(repo), repo.get("description") or "")
+            lines.extend(["**[" + name + "](" + url + ")**", "", summary])
+            language = repo.get("language")
+            if language:
+                lines.extend(["", "`" + clean(language) + "`"])
+            lines.extend(["", "<sub>Last push: " + timestamp.strftime("%d %b · %H:%M") + " (Thailand time)</sub>", ""])
+    lines.extend(["<sub>Last refreshed: " + now.strftime("%d %b %Y · %H:%M") + " (Thailand time)</sub>", END])
     return "\n".join(lines)
 
 def main():
@@ -100,8 +130,9 @@ def main():
     original = path.read_text(encoding="utf-8")
     if (START in original) != (END in original):
         raise RuntimeError("Only one managed-section marker exists; refusing to edit.")
-    repos, now = updated_repositories()
-    section = render(repos, now)
+    now = dt.datetime.now(LOCAL_TZ)
+    groups = activity_groups(fetch_repositories(), now)
+    section = render(groups, now)
     if START in original:
         pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.DOTALL)
         updated, count = pattern.subn(lambda _: section, original, count=1)
@@ -111,7 +142,7 @@ def main():
         updated = original.rstrip() + "\n\n" + section + "\n"
     if updated != original:
         path.write_text(updated, encoding="utf-8")
-    print("Listed " + str(len(repos)) + " repository update(s) from the last 60 minutes.")
+    print("Updated project activity groups: " + ", ".join(heading + "=" + str(len(items)) for heading, items in groups))
 
 if __name__ == "__main__":
     try:
