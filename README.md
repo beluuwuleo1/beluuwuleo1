@@ -20,3 +20,21 @@
 ![GitHub Stats](https://github-readme-stats.vercel.app/api?username=beluuwuleo1&show_icons=true&theme=tokyonight)
 
 ![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=beluuwuleo1&layout=compact&theme=tokyonight)
+
+<!-- AUTO-PROJECT-START -->
+---
+
+## 🚧 Currently Building
+
+**[DynamicPortBridge](https://github.com/beluuwuleo1/DynamicPortBridge)**
+
+A small Android companion that displays selected app notifications in a Dynamic Port-inspired floating pill. It is designed to complement, not replace or modify, TECNO's built-in Dynamic Port.
+
+**Highlights**
+
+- Reads notifications only after you explicitly enable Android Notification Access.
+- Shows a compact pill for eligible app notifications.
+- Tapping the pill opens the originating notification when its PendingIntent is available.
+
+<sub>Last project activity: 2026-12-29 · Automatically refreshed daily</sub>
+<!-- AUTO-PROJECT-END -->
