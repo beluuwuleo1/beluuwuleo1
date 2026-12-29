@@ -2,8 +2,6 @@
 
 🚀 I build AI tools and web experiences.
 
-- 🔭 Working on an OpenRouter chatbot
-- 🌐 [Open Chat](https://beluuwuleo1.github.io/Openchat/)
 - 💻 Interested in JavaScript and UI design
 - 🎨 Vibe coder
   
