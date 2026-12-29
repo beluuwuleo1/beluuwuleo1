@@ -23,18 +23,23 @@
 
 <!-- AUTO-PROJECT-START -->
 ---
+## 🚀 Projects Updated This Hour
 
-## 🚧 Currently Building
+### 🛠️ [DynamicPortBridge](https://github.com/beluuwuleo1/DynamicPortBridge)
 
-**[DynamicPortBridge](https://github.com/beluuwuleo1/DynamicPortBridge)**
+A small Android companion that displays selected app notifications in a Dynamic Port-inspired floating pill. It is designed to **complement**, not replace or modify, TECNO's built-in Dynamic Port.
 
-A small Android companion that displays selected app notifications in a Dynamic Port-inspired floating pill. It is designed to complement, not replace or modify, TECNO's built-in Dynamic Port.
+`Java`
 
-**Highlights**
+<sub>Last push: 12:54 UTC</sub>
 
-- Reads notifications only after you explicitly enable Android Notification Access.
-- Shows a compact pill for eligible app notifications.
-- Tapping the pill opens the originating notification when its PendingIntent is available.
+### 🛠️ [study-tracker](https://github.com/beluuwuleo1/study-tracker)
 
-<sub>Last project activity: 2026-12-29 · Automatically refreshed daily</sub>
+A native Android home-screen widget for turning study tasks into XP. Black background, white text.
+
+`Kotlin`
+
+<sub>Last push: 12:27 UTC</sub>
+
+<sub>Automatically refreshed hourly · Rolling 60-minute window · 2026-12-29 12:56 UTC</sub>
 <!-- AUTO-PROJECT-END -->
