@@ -28,23 +28,29 @@ I'm into Android development, AI, and experimenting with what's possible on mobi
 
 <!-- AUTO-PROJECT-START -->
 ---
-## 🚀 Projects Updated This Hour
+## 🚀 What I've Been Building
 
-### 🛠️ [DynamicPortBridge](https://github.com/beluuwuleo1/DynamicPortBridge)
+<sub>Projects grouped by their latest push. Automatically refreshed every hour (Thailand time).</sub>
 
-A small Android companion that displays selected app notifications in a Dynamic Port-inspired floating pill. It is designed to **complement**, not replace or modify, TECNO's built-in Dynamic Port.
+### 🕐 Last hour
 
-`Java`
+<sub>Activity will be populated by the next hourly refresh.</sub>
 
-<sub>Last push: 12:54 UTC</sub>
+### 🕑 1–2 hours ago
 
-### 🛠️ [study-tracker](https://github.com/beluuwuleo1/study-tracker)
+<sub>No project updates in this period yet.</sub>
 
-A native Android home-screen widget for turning study tasks into XP. Black background, white text.
+### 📅 Earlier today
 
-`Kotlin`
+<sub>No project updates in this period yet.</sub>
 
-<sub>Last push: 12:27 UTC</sub>
+### 🌙 Yesterday
 
-<sub>Automatically refreshed hourly · Rolling 60-minute window · 2026-12-29 12:56 UTC</sub>
+<sub>No project updates in this period yet.</sub>
+
+### 🗓️ Earlier this month
+
+<sub>No project updates in this period yet.</sub>
+
+<sub>Project activity will refresh automatically every hour.</sub>
 <!-- AUTO-PROJECT-END -->
