@@ -34,13 +34,61 @@ I'm into Android development, AI, and experimenting with what's possible on mobi
 
 ### 🕐 Last hour
 
+<sub>No project updates in this period.</sub>
+
+### 🕑 1–2 hours ago
+
+<sub>No project updates in this period.</sub>
+
+### 📅 Earlier today
+
+**[fileforge](https://github.com/beluuwuleo1/fileforge)**
+
+One workshop. Every file.**
+
+`TypeScript`
+
+<sub>Last push: 30 Dec · 01:13 (Thailand time)</sub>
+
+### 🌙 Yesterday
+
 **[DynamicPortBridge](https://github.com/beluuwuleo1/DynamicPortBridge)**
 
 A small Android companion that displays selected app notifications in a Dynamic Port-inspired floating pill. It is designed to **complement**, not replace or modify, TECNO's built-in Dynamic Port.
 
 `Java`
 
-<sub>Last push: 29 Dec · 19:54 (Thailand time)</sub>
+<sub>Last push: 29 Dec · 20:14 (Thailand time)</sub>
+
+**[Test](https://github.com/beluuwuleo1/Test)**
+
+A responsive, single-page concept website about ChatGPT and its use for learning, making, and exploring. The page uses a dark visual style with mint and lime accents, responsive navigation, and animated visual elements.
+
+`HTML`
+
+<sub>Last push: 29 Dec · 20:06 (Thailand time)</sub>
+
+**[Opentools](https://github.com/beluuwuleo1/Opentools)**
+
+A free, browser-based collection of everyday productivity and developer utilities. OpenTools is designed as a responsive single-page website with light, dark, and pitch-black OLED themes.
+
+`HTML`
+
+<sub>Last push: 29 Dec · 20:06 (Thailand time)</sub>
+
+**[niri-riceing-time](https://github.com/beluuwuleo1/niri-riceing-time)**
+
+A personal Linux desktop setup centered on Niri, with configuration files for the compositor, terminal, shell, and Noctalia desktop shell, plus screenshots and a wallpaper.
+
+`Shell`
+
+<sub>Last push: 29 Dec · 20:06 (Thailand time)</sub>
+
+**[sway-dots](https://github.com/beluuwuleo1/sway-dots)**
+
+A small personal configuration collection for a Sway-based Linux desktop, including the main Sway configuration and a Foot terminal profile.
+
+<sub>Last push: 29 Dec · 20:06 (Thailand time)</sub>
 
 **[study-tracker](https://github.com/beluuwuleo1/study-tracker)**
 
@@ -50,12 +98,6 @@ A native Android home-screen widget for turning study tasks into XP. Black backg
 
 <sub>Last push: 29 Dec · 19:27 (Thailand time)</sub>
 
-### 🕑 1–2 hours ago
-
-<sub>No project updates in this period.</sub>
-
-### 📅 Earlier today
-
 **[Diy-phone](https://github.com/beluuwuleo1/Diy-phone)**
 
 A DIY pocket-sized control panel built around the **ESP32-2432S028R “Cheap Yellow Display” (CYD)**. The firmware uses Arduino on PlatformIO, LVGL 8.3 for the interface, TFT_eSPI for the display, and XPT2046_Touchscreen for resistive touch input.
@@ -64,7 +106,7 @@ A DIY pocket-sized control panel built around the **ESP32-2432S028R “Cheap Yel
 
 <sub>Last push: 29 Dec · 05:41 (Thailand time)</sub>
 
-### 🌙 Yesterday
+### 🗓️ Earlier this month
 
 **[cyd-cyberwatch](https://github.com/beluuwuleo1/cyd-cyberwatch)**
 
@@ -73,16 +115,6 @@ Dark, offline-first smartwatch-style firmware for the **ESP32-2432S028 (2.8-inch
 `C++`
 
 <sub>Last push: 28 Dec · 20:16 (Thailand time)</sub>
-
-### 🗓️ Earlier this month
-
-**[fileforge](https://github.com/beluuwuleo1/fileforge)**
-
-One workshop. Every file.**
-
-`TypeScript`
-
-<sub>Last push: 27 Dec · 15:41 (Thailand time)</sub>
 
 **[chatgpt-freetime](https://github.com/beluuwuleo1/chatgpt-freetime)**
 
@@ -115,14 +147,6 @@ An AI coding agent and chat assistant that runs on your Android phone.**
 `Kotlin`
 
 <sub>Last push: 25 Dec · 09:23 (Thailand time)</sub>
-
-**[Test](https://github.com/beluuwuleo1/Test)**
-
-An open-source project by beluuwuleo1.
-
-`HTML`
-
-<sub>Last push: 25 Dec · 07:17 (Thailand time)</sub>
 
 **[line-liqudglass-android](https://github.com/beluuwuleo1/line-liqudglass-android)**
 
@@ -162,5 +186,5 @@ An open-source project by beluuwuleo1.
 
 <sub>Last push: 11 Dec · 20:13 (Thailand time)</sub>
 
-<sub>Last refreshed: 29 Dec 2026 · 20:01 (Thailand time)</sub>
+<sub>Last refreshed: 30 Dec 2026 · 03:38 (Thailand time)</sub>
 <!-- AUTO-PROJECT-END -->
