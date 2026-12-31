@@ -25,6 +25,10 @@
 - Project cards link to real repositories. The mini UI art is illustrative, not product screenshots.
 - Interactive 5-step project journey, accessible FAQ, floating menu, responsive layout, reduced-motion handling and decorative Three.js closing scene.
 
+## Contact links
+- Contact section includes minimal icon links for Roblox and TikTok using the user's supplied profile URLs, plus the GitHub profile at https://github.com/beluuwuleo1.
+- Social links are external, open in a new tab, and use compact responsive cards with accessible labels.
+
 ## Deployment
 - GitHub Actions builds npm install then npm run build and deploys dist/.
 - GitHub Settings → Pages → Source should be GitHub Actions.
