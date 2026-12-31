@@ -42,7 +42,13 @@ I'm into Android development, AI, and experimenting with what's possible on mobi
 
 ### 📅 Earlier today
 
-<sub>No project updates in this period.</sub>
+**[Diy-phone](https://github.com/beluuwuleo1/Diy-phone)**
+
+A DIY pocket-sized control panel built around the **ESP32-2432S028R “Cheap Yellow Display” (CYD)**. The firmware uses Arduino on PlatformIO, LVGL 8.3 for the interface, TFT_eSPI for the display, and XPT2046_Touchscreen for resistive touch input.
+
+`C++`
+
+<sub>Last push: 31 Dec · 06:37 (Thailand time)</sub>
 
 ### 🌙 Yesterday
 
@@ -101,14 +107,6 @@ A native Android home-screen widget for turning study tasks into XP. Black backg
 `Kotlin`
 
 <sub>Last push: 29 Dec · 19:27 (Thailand time)</sub>
-
-**[Diy-phone](https://github.com/beluuwuleo1/Diy-phone)**
-
-A DIY pocket-sized control panel built around the **ESP32-2432S028R “Cheap Yellow Display” (CYD)**. The firmware uses Arduino on PlatformIO, LVGL 8.3 for the interface, TFT_eSPI for the display, and XPT2046_Touchscreen for resistive touch input.
-
-`C++`
-
-<sub>Last push: 29 Dec · 05:41 (Thailand time)</sub>
 
 **[cyd-cyberwatch](https://github.com/beluuwuleo1/cyd-cyberwatch)**
 
@@ -188,5 +186,5 @@ An open-source project by beluuwuleo1.
 
 <sub>Last push: 11 Dec · 20:13 (Thailand time)</sub>
 
-<sub>Last refreshed: 31 Dec 2026 · 05:40 (Thailand time)</sub>
+<sub>Last refreshed: 31 Dec 2026 · 10:24 (Thailand time)</sub>
 <!-- AUTO-PROJECT-END -->
