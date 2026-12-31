@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  // This is the account's profile repository, so GitHub Pages serves it at the domain root.
-  base: '/',
+  // Relative asset paths work on both the profile domain root and project subpaths.
+  base: './',
   build: {
     outDir: 'dist',
     sourcemap: false,
