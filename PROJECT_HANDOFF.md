@@ -1,34 +1,43 @@
-# Project Handoff — NCARVIS Portfolio
+# Project Handoff — NCARVIS Personal Website
 
-## Current status
-- Added a static portfolio homepage to the GitHub profile repository: `beluuwuleo1/beluuwuleo1`.
-- Brand identity: **NCARVIS** / **Independent Builder**. Do not surface a real/legal name.
-- Existing profile `README.md` is preserved.
-- Portfolio stack: Vite + TypeScript + Three.js (vanilla Three.js to keep the 3D bundle lean).
-- GitHub Pages build output: `dist/`; Vite base path is `/` because this is the account profile repository.
+## Direction
+- This is the user's personal website, not a designer agency, client portfolio, or fictional persona.
+- Public identity: NCARVIS / @beluuwuleo1. Do not display the user's legal/real name.
+- Visual reference: user's uploaded 57-second screen recording. Use its light, rounded, minimal visual language: white/light-grey surfaces, muted lavender, soft shadows, centered intro, floating previews, compact black floating menu, FAQ and dark 3D closing scene.
+- Content is about the user: student, maker, learner and technology enthusiast. Do not invent professional roles, clients, testimonials, experience years, client metrics or agency services.
 
-## Completed
-- Editorial dark portfolio layout with responsive navigation, selected projects, approach, about, toolkit, and GitHub contact CTA.
-- Interactive metallic 3D hero with pointer parallax and reduced-motion handling.
-- CSS-built project visuals for DIY Pocket Console, CYD Cyberwatch, Magnet, and FileForge.
-- GitHub Pages Actions workflow.
-- Portfolio deployment README.
+## Verified projects
+- Diy-phone: ESP32-2432S028R / CYD pocket-sized control panel; Arduino/PlatformIO, LVGL and companion web interface. Hardware validation is separate from firmware build status.
+- Magnet: Android AI coding agent and chat assistant, Kotlin / Jetpack Compose.
+- fileforge: browser-based file workspace; README separates implemented from unfinished features.
+- cyd-cyberwatch: offline-first smartwatch-style firmware for ESP32 CYD.
+- Opentools: browser-based productivity and developer utilities.
+- forgecode: zero-dependency Python coding-agent CLI.
+- study-tracker: native Android home-screen study widget.
+- line-liqudglass-android: standalone Android translucent dock UI concept.
+- aolon-glass-: Android frosted-glass companion prototype; no watch upload protocol claimed.
+- sway-dots: personal Sway / Foot Linux configuration.
 
-## Known limitations / checks
-- Reference landing-page URL could not be loaded by the browsing tool; implementation follows the supplied visual brief (dark editorial, premium 3D, marquee).
-- GitHub Pages must be set to **GitHub Actions** in Settings → Pages if it is not already configured.
-- Build/test has not been run in a local Node environment during this remote repository update.
-- The 3D scene requires WebGL; page content and CSS artwork remain available if WebGL initialization fails.
-- Google Fonts and Three.js are fetched at runtime / during build respectively; no paid services or backend.
+## Implementation
+- Static Vite + TypeScript + Three.js.
+- GitHub Pages root base path / for beluuwuleo1/beluuwuleo1.
+- Output folder dist/.
+- Project cards link to real repositories. The mini UI art is illustrative, not product screenshots.
+- Interactive 5-step project journey, accessible FAQ, floating menu, responsive layout, reduced-motion handling and decorative Three.js closing scene.
 
-## Decisions
-- Keep the profile README intact.
-- Use the alias/handle identity, not a legal name.
-- Avoid invented client testimonials, job titles, education credentials, or contact details.
-- Link project cards directly to the user's existing public repositories.
+## Deployment
+- GitHub Actions builds npm install then npm run build and deploys dist/.
+- GitHub Settings → Pages → Source should be GitHub Actions.
+- Target: https://beluuwuleo1.github.io/
+
+## Checks / limitations
+- Build has not yet been run in a local Node runtime during this remote update.
+- 3D is decorative and hides if WebGL initialization fails.
+- Google Fonts requires internet; system font fallbacks remain.
+- No backend, contact form, fake contact details or invented career history.
 
 ## Next tasks
-1. Enable GitHub Pages with GitHub Actions in repository settings if needed.
-2. Verify the Actions deployment and open https://beluuwuleo1.github.io/.
-3. Review project wording and add screenshots once the user chooses which projects to feature.
-4. Run `npm install`, `npm run build`, and fix any TypeScript/build errors if the user has a local or cloud Node environment available.
+1. Check GitHub Actions build and deployment.
+2. Test mobile and desktop layout, especially floating menu and 3D scene.
+3. Replace illustrative project mockups with real screenshots if the user wants.
+4. Keep this file updated after meaningful changes.
