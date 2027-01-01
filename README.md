@@ -42,6 +42,10 @@ I'm into Android development, AI, and experimenting with what's possible on mobi
 
 ### 📅 Earlier today
 
+<sub>No project updates in this period.</sub>
+
+### 🌙 Yesterday
+
 **[corline-os](https://github.com/beluuwuleo1/corline-os)**
 
 Corline OS** is an independent Debian-based desktop operating system built around a calm, expressive interface and a choice of desktop workflows.
@@ -58,13 +62,9 @@ A DIY pocket-sized control panel built around the **ESP32-2432S028R “Cheap Yel
 
 <sub>Last push: 01 Jan · 08:10 (Thailand time)</sub>
 
-### 🌙 Yesterday
-
-<sub>No project updates in this period.</sub>
-
 ### 🗓️ Earlier this month
 
 <sub>No project updates in this period.</sub>
 
-<sub>Last refreshed: 01 Jan 2027 · 16:18 (Thailand time)</sub>
+<sub>Last refreshed: 02 Jan 2027 · 00:56 (Thailand time)</sub>
 <!-- AUTO-PROJECT-END -->
