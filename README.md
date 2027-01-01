@@ -34,21 +34,7 @@ I'm into Android development, AI, and experimenting with what's possible on mobi
 
 ### 🕐 Last hour
 
-**[Diy-phone](https://github.com/beluuwuleo1/Diy-phone)**
-
-A DIY pocket-sized control panel built around the **ESP32-2432S028R “Cheap Yellow Display” (CYD)**. The firmware uses Arduino on PlatformIO, LVGL 8.3 for the interface, TFT_eSPI for the display, and XPT2046_Touchscreen for resistive touch input.
-
-`C++`
-
-<sub>Last push: 01 Jan · 08:10 (Thailand time)</sub>
-
-**[corline-os](https://github.com/beluuwuleo1/corline-os)**
-
-Corline OS** is an independent desktop-OS project focused on a calm, modern desktop experience, thoughtful motion, and a lightweight Debian base.
-
-`Shell`
-
-<sub>Last push: 01 Jan · 08:03 (Thailand time)</sub>
+<sub>No project updates in this period.</sub>
 
 ### 🕑 1–2 hours ago
 
@@ -56,7 +42,21 @@ Corline OS** is an independent desktop-OS project focused on a calm, modern desk
 
 ### 📅 Earlier today
 
-<sub>No project updates in this period.</sub>
+**[corline-os](https://github.com/beluuwuleo1/corline-os)**
+
+Corline OS** is an independent Debian-based desktop operating system built around a calm, expressive interface and a choice of desktop workflows.
+
+`Shell`
+
+<sub>Last push: 01 Jan · 13:22 (Thailand time)</sub>
+
+**[Diy-phone](https://github.com/beluuwuleo1/Diy-phone)**
+
+A DIY pocket-sized control panel built around the **ESP32-2432S028R “Cheap Yellow Display” (CYD)**. The firmware uses Arduino on PlatformIO, LVGL 8.3 for the interface, TFT_eSPI for the display, and XPT2046_Touchscreen for resistive touch input.
+
+`C++`
+
+<sub>Last push: 01 Jan · 08:10 (Thailand time)</sub>
 
 ### 🌙 Yesterday
 
@@ -66,5 +66,5 @@ Corline OS** is an independent desktop-OS project focused on a calm, modern desk
 
 <sub>No project updates in this period.</sub>
 
-<sub>Last refreshed: 01 Jan 2027 · 08:11 (Thailand time)</sub>
+<sub>Last refreshed: 01 Jan 2027 · 16:18 (Thailand time)</sub>
 <!-- AUTO-PROJECT-END -->
