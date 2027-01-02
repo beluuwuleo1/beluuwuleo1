@@ -42,6 +42,10 @@ I'm into Android development, AI, and experimenting with what's possible on mobi
 
 ### 📅 Earlier today
 
+<sub>No project updates in this period.</sub>
+
+### 🌙 Yesterday
+
 **[Diy-phone](https://github.com/beluuwuleo1/Diy-phone)**
 
 A DIY pocket-sized control panel built around the **ESP32-2432S028R “Cheap Yellow Display” (CYD)**. The firmware uses Arduino on PlatformIO, LVGL 8.3 for the interface, TFT_eSPI for the display, and XPT2046_Touchscreen for resistive touch input.
@@ -50,7 +54,7 @@ A DIY pocket-sized control panel built around the **ESP32-2432S028R “Cheap Yel
 
 <sub>Last push: 02 Jan · 08:26 (Thailand time)</sub>
 
-### 🌙 Yesterday
+### 🗓️ Earlier this month
 
 **[corline-os](https://github.com/beluuwuleo1/corline-os)**
 
@@ -60,9 +64,5 @@ Corline OS** is an independent Debian-based desktop operating system built aroun
 
 <sub>Last push: 01 Jan · 13:22 (Thailand time)</sub>
 
-### 🗓️ Earlier this month
-
-<sub>No project updates in this period.</sub>
-
-<sub>Last refreshed: 02 Jan 2027 · 18:57 (Thailand time)</sub>
+<sub>Last refreshed: 03 Jan 2027 · 00:59 (Thailand time)</sub>
 <!-- AUTO-PROJECT-END -->
